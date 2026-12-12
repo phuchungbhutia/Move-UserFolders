@@ -1,7 +1,15 @@
+param(
+    [string]$DestinationDrive = "D"
+)
+
 # Get current username and paths
 $userName = $env:USERNAME
-$oldRoot = "C:\Users\$userName"
-$newRoot = "D:\Users\$userName"
+$oldRoot = $env:USERPROFILE
+$drivePath = "{0}:\" -f $DestinationDrive.TrimEnd(':', '\')
+if (!(Test-Path -Path $drivePath)) {
+    throw "Destination drive '$DestinationDrive' does not exist. Pass -DestinationDrive with a valid drive letter."
+}
+$newRoot = Join-Path $drivePath "Users\$userName"
 
 # List of user folders to move
 $userFolders = @(
@@ -48,7 +56,7 @@ foreach ($folder in $userFolders) {
 Stop-Process -Name explorer -Force
 Start-Process explorer
 
-Write-Output "✅ User folders moved and registry updated for user '$userName'."
+Write-Output "[OK] User folders moved and registry updated for user '$userName'."
 
 # Powershell 
 #Set-ExecutionPolicy RemoteSigned -Scope Process
