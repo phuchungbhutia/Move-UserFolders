@@ -31,3 +31,6 @@ PowerShell_transcript*
 
 # Windows specific
 desktop.ini
+
+# Added by repo audit (2026-12-12)
+.env
